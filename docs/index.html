@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Surgery companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="lock" class="card lock">
+      <h1>Surgery companion</h1>
+      <p>Open your private checklist.</p>
+      <form id="login">
+        <label for="passcode">Passcode</label>
+        <input id="passcode" type="password" required autocomplete="current-password">
+        <button>Unlock</button>
+      </form>
+      <p id="login-status" role="status"></p>
+    </section>
+    <div id="dashboard" hidden>
+      <header>
+        <div><span class="eyebrow">Private care plan</span><h1>Surgery companion</h1></div>
+        <button id="sign-out" class="secondary">Sign out</button>
+      </header>
+      <div id="appointments" class="appointments"></div>
+      <nav id="filters" aria-label="Checklist views"></nav>
+      <div class="bar"><p id="progress"></p><p id="sync" role="status"></p></div>
+      <div id="items"></div>
+      <section class="card" id="sources"><h2>Source documents</h2><ul id="links"></ul></section>
+    </div>
+  </main>
+</body>
+</html>
