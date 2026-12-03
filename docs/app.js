@@ -75,7 +75,7 @@ function showLock(message = '') {
   byId('item-form').querySelector('button').disabled = false;
   byId('notes-list').replaceChildren();
   byId('notes-title').textContent = '';
-  for (const id of ['appointments', 'items', 'links', 'progress', 'sync']) byId(id).replaceChildren();
+  for (const id of ['items', 'links', 'progress', 'sync']) byId(id).replaceChildren();
   byId('dashboard').hidden = true;
   byId('lock').hidden = false;
   byId('login-status').textContent = message;
@@ -117,13 +117,6 @@ function link(label, href) {
 function render() {
   byId('lock').hidden = true;
   byId('dashboard').hidden = false;
-  const appointments = byId('appointments');
-  appointments.replaceChildren();
-  for (const appointment of plan.appointments) {
-    const card = node('section', '', 'card');
-    card.append(node('h2', appointment.title), node('p', appointment.when), node('p', appointment.detail));
-    appointments.append(card);
-  }
   byId('links').replaceChildren();
   for (const source of plan.sources) {
     const item = node('li');
