@@ -84,11 +84,11 @@ function showLock(message = '') {
 function showError(error) {
   if (error.status === 401) {
     localStorage.removeItem(key);
-    showLock('This browserâ€™s sign-in expired. Enter the passcode to reconnect.');
+    showLock('This browser’s sign-in expired. Enter the passcode to reconnect.');
   } else if (plan) {
-    byId('sync').textContent = 'Couldnâ€™t sync. Check your connection.';
+    byId('sync').textContent = 'Couldn’t sync. Check your connection.';
   } else {
-    byId('login-status').textContent = 'Couldnâ€™t load the plan. Retrying when connected.';
+    byId('login-status').textContent = 'Couldn’t load the plan. Retrying when connected.';
   }
 }
 
@@ -154,7 +154,7 @@ function render() {
           const completed = checkbox.checked;
           checkbox.disabled = true;
           queue(async current => {
-            byId('sync').textContent = 'Savingâ€¦';
+            byId('sync').textContent = 'Saving…';
             try {
               await checklist('write', { task: item.id, checked: completed });
               if (current !== generation) return;
@@ -288,7 +288,7 @@ function renderNotes() {
 function mutate(action, itemKey, payload, statusId, onSuccess, submitter) {
   const status = byId(statusId);
   if (submitter) submitter.disabled = true;
-  status.textContent = 'Savingâ€¦';
+  status.textContent = 'Saving…';
   queue(async current => {
     try {
       await rpc('surg_manage', { token: localStorage.getItem(key), action, item_key: itemKey, payload });
@@ -299,7 +299,7 @@ function mutate(action, itemKey, payload, statusId, onSuccess, submitter) {
       if (error.status === 401) throw error;
       status.textContent = error.status === 409
         ? 'This entry changed on another device. Reopen it for the latest version.'
-        : 'Couldnâ€™t save. Try again.';
+        : 'Couldn’t save. Try again.';
       return;
     } finally {
       if (submitter) submitter.disabled = false;
@@ -379,7 +379,7 @@ for (const button of document.querySelectorAll('[data-format]')) {
     if (button.dataset.format === 'bullet') {
       const lineStart = start === 0 ? 0 : value.lastIndexOf('\n', start - 1) + 1;
       const selection = value.slice(lineStart, end);
-      const bulleted = selection.split('\n').map(line => 'â€¢ ' + line).join('\n');
+      const bulleted = selection.split('\n').map(line => '• ' + line).join('\n');
       if (value.length + bulleted.length - selection.length <= input.maxLength) {
         input.setRangeText(bulleted, lineStart, end, 'end');
       }
@@ -408,7 +408,7 @@ byId('login').addEventListener('submit', async event => {
   const button = event.submitter;
   const input = byId('passcode');
   button.disabled = true;
-  byId('login-status').textContent = 'Unlockingâ€¦';
+  byId('login-status').textContent = 'Unlocking…';
   try {
     const value = await rpc('surg_unlock', { passcode: input.value });
     localStorage.setItem(key, value.token);
@@ -416,7 +416,7 @@ byId('login').addEventListener('submit', async event => {
   } catch (error) {
     byId('login-status').textContent = error.status === 429 ? 'Too many attempts. Try again later.'
       : [400, 401, 403].includes(error.status) ? 'Passcode not accepted.'
-      : 'Couldnâ€™t connect. Try again.';
+      : 'Couldn’t connect. Try again.';
   } finally {
     input.value = '';
     button.disabled = false;
