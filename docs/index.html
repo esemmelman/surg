@@ -28,10 +28,56 @@
       </header>
       <div id="appointments" class="appointments"></div>
       <nav id="filters" aria-label="Checklist views"></nav>
-      <div class="bar"><p id="progress"></p><p id="sync" role="status"></p></div>
+      <div class="bar"><p id="progress"></p><div class="bar"><p id="sync" role="status"></p><button id="add-item">Add item</button></div></div>
       <div id="items"></div>
       <section class="card" id="sources"><h2>Source documents</h2><ul id="links"></ul></section>
     </div>
   </main>
+  <dialog id="notes-dialog" aria-labelledby="notes-title">
+    <div class="dialog-heading">
+      <h2 id="notes-title"></h2>
+      <button id="close-notes" class="secondary" type="button">Close</button>
+    </div>
+    <div id="notes-list"></div>
+    <form id="note-form">
+      <label for="note-body" id="note-label">New note</label>
+      <div class="note-toolbar" role="group" aria-label="Note formatting">
+        <strong id="note-date"></strong>
+        <button class="secondary" type="button" data-format="bold" aria-label="Bold"><strong>B</strong></button>
+        <button class="secondary" type="button" data-format="italic" aria-label="Italic"><em>I</em></button>
+        <button class="secondary" type="button" data-format="bullet">Bullet</button>
+      </div>
+      <textarea id="note-body" rows="4" maxlength="6000" required></textarea>
+      <div class="actions">
+        <button id="save-note">Add note</button>
+        <button class="secondary" type="button" id="cancel-note-edit" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <p id="note-status" role="status"></p>
+    <footer class="actions">
+      <button id="edit-item" class="secondary" type="button">Edit item</button>
+      <button id="delete-item" class="danger" type="button">Delete item</button>
+    </footer>
+  </dialog>
+  <dialog id="item-dialog" aria-labelledby="item-editor-title">
+    <div class="dialog-heading">
+      <h2 id="item-editor-title"></h2>
+      <button id="close-item-editor" class="secondary" type="button">Close</button>
+    </div>
+    <form id="item-form">
+      <label for="item-title">Title</label>
+      <input id="item-title" maxlength="200" required>
+      <label for="item-category">Category</label>
+      <select id="item-category" required></select>
+      <label for="item-when">When</label>
+      <input id="item-when" maxlength="200">
+      <label for="item-detail">Details</label>
+      <textarea id="item-detail" maxlength="4000" rows="4"></textarea>
+      <label for="item-phone">Phone</label>
+      <input id="item-phone" type="tel" maxlength="40">
+      <div class="actions"><button>Save item</button></div>
+    </form>
+    <p id="item-status" role="status"></p>
+  </dialog>
 </body>
 </html>
