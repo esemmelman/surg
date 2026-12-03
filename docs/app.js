@@ -300,9 +300,11 @@ function mutate(action, itemKey, payload, statusId, onSuccess, submitter) {
       status.textContent = error.status === 409
         ? 'This entry changed on another device. Reopen it for the latest version.'
         : 'Couldnâ€™t save. Try again.';
+      return;
     } finally {
       if (submitter) submitter.disabled = false;
     }
+    await refresh(current);
   });
 }
 
